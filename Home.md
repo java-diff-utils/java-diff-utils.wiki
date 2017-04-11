@@ -1,6 +1,6 @@
 # Introduction #
 
-The main purpose of java-diff-utils was and is to provide an easy to use toolset to handle textual diffs of some kind. 
+The main purpose of java-diff-utils was and is to provide an easy to use toolset to handle diffs of some kind. 
 
 This library, at least this fork, does rely on Java 8 and later. Sorry, if you have to stick with older versions.
 
