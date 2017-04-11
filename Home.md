@@ -10,3 +10,7 @@ There are three main entry classes into this library:
 * `text/DiffRowGenerator`: to provide a difference set in a readable form
 
 To look at the examples, I put it all into the **test/examples** folder of diffutils.
+
+# Examples #
+
+Search [examples] for more.
