@@ -8,3 +8,5 @@ There are three main entry classes into this library:
 * `DiffUtils`: to calculate patches and deltas
 * `UnifiedDiffUtils`: to process UnifiedDiff files (import / create) 
 * `text/DiffRowGenerator`: to provide a difference set in a readable form
+
+To look at the examples, I put it all into the **test/examples** folder of diffutils.
