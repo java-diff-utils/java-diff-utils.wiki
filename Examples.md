@@ -1,83 +1,38 @@
-The all common operation of this library is available through static methods of DiffUtils object. These methods are:
-
-  * `DiffUtils.diff(List<?> original, List<?>  revised): Patch patch`
-  * `DiffUtils.patch(List<?> original, Patch patch): List<?> revised`
-  * `DiffUtils.unpatch(List<?> revised, Patch patch): List<?> original`
-
-### Basic use in a Java App ###
+All examples are part of the tests sourcecode at **diffutils/examples**. The examples are reduced to present the interesting parts of it.
 
 ## Task 1: Compute the difference between to files and print its deltas ##
-
-**Solution:**
+File: **ComputeDifference.java**
 
 ```
-import difflib.*;
- 
-public class BasicJavaApp_Task1 {
-        // Helper method for get the file content
-	private static List<String> fileToLines(String filename) {
-		List<String> lines = new LinkedList<String>();
-		String line = "";
-		try {
-			BufferedReader in = new BufferedReader(new FileReader(filename));
-			while ((line = in.readLine()) != null) {
-				lines.add(line);
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		return lines;
-	}
+//build simple lists of the lines of the two testfiles
+List<String> original = Files.readAllLines(new File(ORIGINAL).toPath());
+List<String> revised = Files.readAllLines(new File(RIVISED).toPath());
 
-	public static void main(String[] args) {
-                List<String> original = fileToLines("originalFile.txt");
-                List<String> revised  = fileToLines("revisedFile.xt");
-                
-                // Compute diff. Get the Patch object. Patch is the container for computed deltas.
-                Patch patch = DiffUtils.diff(original, revised);
+//compute the patch: this is the diffutils part
+Patch<String> patch = DiffUtils.diff(original, revised);
 
-                for (Delta delta: patch.getDeltas()) {
-                	System.out.println(delta);
-                }
-	}
+//simple output the computed patch to console
+for (Delta<String> delta : patch.getDeltas()) {
+    System.out.println(delta);
 }
 ```
 
 
 ## Task 2: Get the file in unified format and apply it as the patch to given text ##
-
-**Solution:**
+File: **ApplyPatch.java**
 
 ```
-import difflib.*;
- 
-public class BasicJavaApp_Task2 {
-        private List<String> originalList = Arrays.asList("aaa", "bbb", "ccc");
+List<String> original = Files.readAllLines(new File(ORIGINAL).toPath());
+List<String> patched = Files.readAllLines(new File(PATCH).toPath());
 
-        // Helper method for get the file content
-	private List<String> fileToLines(String filename) {
-		List<String> lines = new LinkedList<String>();
-		String line = "";
-		try {
-			BufferedReader in = new BufferedReader(new FileReader(filename));
-			while ((line = in.readLine()) != null) {
-				lines.add(line);
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		return lines;
-	}
+// At first, parse the unified diff file and get the patch
+Patch<String> patch = UnifiedDiffUtils.parseUnifiedDiff(patched);
 
-	public static void main(String[] args) {
-                // At first, parse the unified diff file and get the patch
-		Patch patch = DiffUtils.parseUnifiedDiff(fileToLines("example.diff"));
-                
-                // Then apply the computed patch to the given text
-                List result = DiffUtils.patch(original, patch);
-                /// Or we can call patch.applyTo(original). There is no difference.
-	}
-}
+// Then apply the computed patch to the given text
+List<String> result = DiffUtils.patch(original, patch);
+
+//simple output to console
+System.out.println(result);
 ```
 
 ## Task 3: Compute the difference between to texts and print it in human-readable side-by-side view ##
