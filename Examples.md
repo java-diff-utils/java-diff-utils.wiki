@@ -3,7 +3,7 @@ All examples are part of the tests sourcecode at **diffutils/examples** or are s
 ## Task 1: Compute the difference between to files and print its deltas ##
 File: **ComputeDifference.java**
 
-```
+```Java
 //build simple lists of the lines of the two testfiles
 List<String> original = Files.readAllLines(new File(ORIGINAL).toPath());
 List<String> revised = Files.readAllLines(new File(RIVISED).toPath());
@@ -21,7 +21,7 @@ for (Delta<String> delta : patch.getDeltas()) {
 ## Task 2: Get the file in unified format and apply it as the patch to given text ##
 File: **ApplyPatch.java**
 
-```
+```Java
 List<String> original = Files.readAllLines(new File(ORIGINAL).toPath());
 List<String> patched = Files.readAllLines(new File(PATCH).toPath());
 
@@ -35,8 +35,29 @@ List<String> result = DiffUtils.patch(original, patch);
 System.out.println(result);
 ```
 
-## Task 3: Compute the difference between to texts and print it in human-readable side-by-side view ##
+## Task 3: Compute the difference between two texts and print it in human-readable markup style ##
+Test: **DiffRowGeneratorTest.testGeneratorExample1**
 
-**Solution:**
+The DiffRowGenerator does the main part in producing readable texts. Its instantiated using a builder pattern.
 
-_Coming soon..._
+```Java
+//create a configured DiffRowGenerator
+DiffRowGenerator generator = DiffRowGenerator.create()
+                .showInlineDiffs(true)
+                .mergeOriginalRevised(true)
+                .inlineDiffByWord(true)
+                .oldTag(f -> "~")      //introduce markdown style for strikethrough
+                .newTag(f -> "**")     //introduce markdown style for bold
+                .build();
+
+//compute the differences for two test texts.
+List<DiffRow> rows = generator.generateDiffRows(
+                Arrays.asList("This is a test senctence."),
+                Arrays.asList("This is a test for diffutils."));
+        
+System.out.println(rows.get(0).getOldLine());
+```
+
+output is:
+
+This is a test ~senctence~**for diffutils**.
