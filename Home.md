@@ -13,4 +13,4 @@ To look at the examples, I put it all into the **test/examples** folder of diffu
 
 # Examples #
 
-Search [examples] for more.
+Search [Examples] for more.
