@@ -1,6 +1,6 @@
 All examples are part of the tests sourcecode at **diffutils/examples** or are simply tests. The examples are reduced to present the interesting parts of it.
 
-## Task 1: Compute the difference between to files and print its deltas ##
+## Compute the difference between to files and print its deltas ##
 File: **ComputeDifference.java**
 
 ```Java
@@ -18,7 +18,7 @@ for (Delta<String> delta : patch.getDeltas()) {
 ```
 
 
-## Task 2: Get the file in unified format and apply it as the patch to given text ##
+## Get the file in unified format and apply it as the patch to given text ##
 File: **ApplyPatch.java**
 
 ```Java
@@ -35,7 +35,9 @@ List<String> result = DiffUtils.patch(original, patch);
 System.out.println(result);
 ```
 
-## Task 3: Compute the difference between two texts and print it in human-readable markup style ##
+## Compute the difference between two texts and print it in human-readable markup style ##
+
+### one liner
 Test: **DiffRowGeneratorTest.testGeneratorExample1**
 
 The DiffRowGenerator does the main part in producing readable texts. Its instantiated using a builder pattern.
@@ -61,3 +63,35 @@ System.out.println(rows.get(0).getOldLine());
 output is:
 
 This is a test ~senctence~**for diffutils**.
+
+
+### multi liner
+Test: **DiffRowGeneratorTest.testGeneratorExample2**
+
+The DiffRowGenerator does the main part in producing readable texts. Its instantiated using a builder pattern.
+
+```Java
+DiffRowGenerator generator = DiffRowGenerator.create()
+                .showInlineDiffs(true)
+                .inlineDiffByWord(true)
+                .oldTag(f -> "~")
+                .newTag(f -> "**")
+                .build();
+List<DiffRow> rows = generator.generateDiffRows(
+                Arrays.asList("This is a test senctence.", "This is the second line.", "And here is the finish."),
+                Arrays.asList("This is a test for diffutils.", "This is the second line."));
+        
+System.out.println("|original|new|");
+System.out.println("|--------|---|");
+for (DiffRow row : rows) {
+    System.out.println("|" + row.getOldLine() + "|" + row.getNewLine() + "|");
+}
+```
+
+output is:
+
+|original|new|
+|--------|---|
+|This is a test ~senctence~.|This is a test **for diffutils**.|
+|This is the second line.|This is the second line.|
+|~And here is the finish.~||
