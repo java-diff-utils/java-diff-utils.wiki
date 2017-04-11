@@ -13,4 +13,4 @@ To look at the examples, I put it all into the **test/examples** folder of diffu
 
 # Examples #
 
-Search [Examples] for more.
+Search [Examples](https://github.com/wumpz/java-diff-utils/wiki/Examples) for more.
