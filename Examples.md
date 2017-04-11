@@ -95,3 +95,25 @@ output is:
 |This is a test ~senctence~.|This is a test **for diffutils**.|
 |This is the second line.|This is the second line.|
 |~And here is the finish.~||
+
+
+## Compute the difference between two non textual inputs ##
+The difference computing part is generified. Therefore a List of objects could be used. Here is an example,
+that demonstrates a patch for an Integer List.
+Test: **DiffUtilsTest.testDiffIntegerList**
+
+```Java
+List<Integer> original = Arrays.asList(1, 2, 3, 4, 5);
+List<Integer> revised = Arrays.asList(2, 3, 4, 6);
+
+Patch<Integer> patch = DiffUtils.diff(original, revised);
+        
+for (Delta delta : patch.getDeltas()) {
+    System.out.println(delta);
+}
+```
+
+output is:
+
+[DeleteDelta, position: 0, lines: [1]]
+[ChangeDelta, position: 4, lines: [5] to [6]]
