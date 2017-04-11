@@ -115,5 +115,7 @@ for (Delta delta : patch.getDeltas()) {
 
 output is:
 
+```
 [DeleteDelta, position: 0, lines: [1]]
 [ChangeDelta, position: 4, lines: [5] to [6]]
+```
