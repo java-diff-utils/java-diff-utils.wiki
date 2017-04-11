@@ -1,4 +1,4 @@
-All examples are part of the tests sourcecode at **diffutils/examples**. The examples are reduced to present the interesting parts of it.
+All examples are part of the tests sourcecode at **diffutils/examples** or are simply tests. The examples are reduced to present the interesting parts of it.
 
 ## Task 1: Compute the difference between to files and print its deltas ##
 File: **ComputeDifference.java**
