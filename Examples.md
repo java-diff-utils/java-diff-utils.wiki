@@ -35,6 +35,29 @@ List<String> result = DiffUtils.patch(original, patch);
 System.out.println(result);
 ```
 
+## Generate a file in unified diff format import it and apply the patch
+
+```Java
+List<String> text1=Arrays.asList("this is a test","a test");
+List<String> text2=Arrays.asList("this is a testfile","a test");
+
+//generating diff information.
+Patch<String> diff = DiffUtils.diff(text1, text2);
+
+//generating unified diff format
+List<String> unifiedDiff = UnifiedDiffUtils.generateUnifiedDiff("original-file.txt", "new-file.txt", text1, diff, 0);
+
+unifiedDiff.forEach(System.out::println);
+
+//importing unified diff format from file or here from memory to a Patch
+Patch<String> importedPatch = UnifiedDiffUtils.parseUnifiedDiff(unifiedDiff);
+
+//apply patch to original list
+List<String> patchedText = DiffUtils.patch(text1, importedPatch);
+
+System.out.println(patchedText);
+```
+
 ## Compute the difference between two texts and print it in human-readable markup style ##
 
 ### one liner
