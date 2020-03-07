@@ -12,9 +12,9 @@ List<String> revised = Files.readAllLines(new File(RIVISED).toPath());
 Patch<String> patch = DiffUtils.diff(original, revised);
 
 //simple output the computed patch to console
-for (Delta<String> delta : patch.getDeltas()) {
+for (AbstractDelta<String> delta : patch.getDeltas()) {
     System.out.println(delta);
-}
+}      
 ```
 
 
