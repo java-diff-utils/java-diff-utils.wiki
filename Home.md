@@ -8,6 +8,8 @@ There are three main entry classes into this library:
 * `DiffUtils`: to calculate patches and deltas
 * `UnifiedDiffUtils`: to process UnifiedDiff files (import / create) 
 * `text/DiffRowGenerator`: to provide a difference set in a readable form
+* `unifieddiff/`: contains the new implementation of UnifiedDiff parser tools
+  * `UnifiedDiffReader.parseUnifiedDiff`
 
 To look at the examples, I put it all into the **test/examples** folder of diffutils.
 
